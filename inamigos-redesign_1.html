@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InAmigos Foundation — Redesign Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B2A4A;
+    --ink-2:#243657;
+    --marigold:#E8A33D;
+    --marigold-dark:#B87A1F;
+    --ivory:#FAF6EE;
+    --paper:#F1ECDF;
+    --brick:#A8442C;
+    --forest:#3F6B4A;
+    --charcoal:#23262B;
+    --muted:#6B6F76;
+    --line:#DDD6C4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Work Sans',sans-serif;color:var(--charcoal);background:var(--ivory);line-height:1.6;}
+  h1,h2,h3,.display{font-family:'Fraunces',serif;}
+  .mono{font-family:'Space Mono',monospace;}
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 32px;}
+  .eyebrow{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--brick);font-weight:700;}
+
+
+  /* HEADER */
+  header{position:sticky;top:0;z-index:100;background:var(--ivory);border-bottom:1px solid var(--line);}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;max-width:1160px;margin:0 auto;}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:600;font-size:20px;color:var(--ink);}
+  .logo-mark{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--marigold);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-weight:700;font-size:13px;}
+  nav ul{list-style:none;display:flex;gap:28px;font-size:14.5px;font-weight:500;color:var(--ink-2);}
+  nav ul li a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;transition:border-color .15s;}
+  nav ul li a:hover{border-color:var(--marigold);}
+  .btn{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14.5px;padding:11px 22px;border-radius:4px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .12s;}
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{background:var(--marigold);color:var(--ink);}
+  .btn-primary:hover{background:var(--marigold-dark);color:#fff;}
+  .btn-ghost{border-color:var(--ink);color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink);color:var(--ivory);}
+  .navcta{display:flex;gap:12px;align-items:center;}
+
+  /* HERO */
+  .hero{padding:72px 0 56px;background:linear-gradient(180deg,var(--paper) 0%,var(--ivory) 100%);border-bottom:1px solid var(--line);}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;}
+  .hero h1{font-size:52px;font-weight:600;line-height:1.08;color:var(--ink);margin:18px 0 22px;letter-spacing:-.01em;}
+  .hero h1 em{font-style:italic;color:var(--brick);}
+  .hero p{font-size:17px;color:var(--muted);max-width:480px;margin-bottom:30px;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .hero-visual{position:relative;}
+  .stamp-cluster{position:relative;background:var(--ink);border-radius:16px;padding:34px;aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:space-between;color:var(--ivory);}
+  .stamp-cluster .sc-label{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--marigold);}
+  .sc-projects{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;}
+  .sc-projects div{background:rgba(250,246,238,.08);border:1px solid rgba(250,246,238,.18);border-radius:8px;padding:12px;font-size:13px;font-weight:500;}
+  .sc-projects div span{display:block;font-family:'Fraunces',serif;font-size:17px;font-weight:600;color:var(--marigold);margin-bottom:2px;}
+
+  /* TRUST / SEAL STRIP */
+  .trust{padding:40px 0;border-bottom:1px solid var(--line);}
+  .trust-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:10px;}
+  .trust-head p{font-size:13.5px;color:var(--muted);max-width:440px;}
+  .seals{display:flex;gap:14px;flex-wrap:wrap;}
+  .seal{padding:14px 20px;border-radius:10px;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:110px;}
+  .seal b{font-family:'Space Mono',monospace;font-size:14px;font-weight:700;letter-spacing:.01em;color:var(--brick);}
+  .seal span{font-size:11px;color:var(--muted);letter-spacing:.02em;}
+
+  /* SECTION HEADS */
+  section{padding:64px 0;}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:36px;gap:24px;flex-wrap:wrap;}
+  .section-head h2{font-size:32px;font-weight:600;color:var(--ink);}
+  .section-head p{color:var(--muted);font-size:15px;max-width:420px;}
+
+  /* ABOUT */
+  .about{background:var(--paper);}
+  .about-grid{display:grid;grid-template-columns:1fr .85fr;gap:56px;align-items:start;}
+  .about p{color:var(--charcoal);font-size:15.5px;margin-bottom:14px;}
+  .founder{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted);}
+  .founder b{color:var(--ink);}
+  .ledger{background:var(--ink);color:var(--ivory);border-radius:14px;padding:28px 30px;}
+  .ledger-title{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--marigold);margin-bottom:18px;padding-bottom:14px;border-bottom:1px dashed rgba(250,246,238,.3);}
+  .ledger-row{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px dashed rgba(250,246,238,.18);}
+  .ledger-row:last-child{border-bottom:none;}
+  .ledger-row .lbl{font-size:14px;color:rgba(250,246,238,.75);}
+  .ledger-row .val{font-family:'Space Mono',monospace;font-size:22px;font-weight:700;color:var(--ivory);}
+
+  /* CAUSES */
+  .causes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .cause-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px;transition:transform .18s,box-shadow .18s;}
+  .cause-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(27,42,74,.1);}
+  .cause-icon{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+  .cause-card h3{font-size:19px;font-weight:600;color:var(--ink);margin-bottom:8px;}
+  .cause-card p{font-size:14px;color:var(--muted);margin-bottom:16px;}
+  .cause-link{font-size:13.5px;font-weight:600;color:var(--brick);text-decoration:none;display:inline-flex;align-items:center;gap:5px;}
+
+  /* VOLUNTEERS */
+  .vol-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .vol-card{background:var(--paper);border-radius:12px;padding:24px;text-align:left;}
+  .vol-avatar{width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--marigold);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:600;font-size:18px;margin-bottom:14px;}
+  .vol-card h4{font-size:16px;font-weight:600;color:var(--ink);margin-bottom:3px;}
+  .vol-card .role{font-size:12.5px;color:var(--brick);font-weight:600;margin-bottom:10px;}
+  .vol-card .loc{font-size:13px;color:var(--muted);}
+
+  /* EVENTS */
+  .events{background:var(--paper);}
+  .events-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .event-card{background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line);}
+  .event-photo{aspect-ratio:16/10;background:repeating-linear-gradient(135deg,#EFE7D3,#EFE7D3 10px,#E6DCC2 10px,#E6DCC2 20px);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;font-family:'Space Mono',monospace;}
+  .event-body{padding:20px;}
+  .event-tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--forest);background:rgba(63,107,74,.1);padding:4px 9px;border-radius:4px;margin-bottom:10px;}
+  .event-date{font-family:'Space Mono',monospace;font-size:12px;color:var(--muted);margin-bottom:6px;}
+  .event-body h4{font-size:16px;font-weight:600;color:var(--ink);margin-bottom:8px;}
+  .event-body p{font-size:13.5px;color:var(--muted);}
+
+  /* GALLERY */
+  .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:130px;gap:12px;}
+  .g-item{background:repeating-linear-gradient(45deg,#E4DCC8,#E4DCC8 8px,#DACFB4 8px,#DACFB4 16px);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:11px;font-family:'Space Mono',monospace;}
+  .g-item.tall{grid-row:span 2;}
+
+  /* CTA BAND */
+  .cta-band{background:var(--ink);color:var(--ivory);padding:60px 0;text-align:center;}
+  .cta-band h2{font-size:30px;font-weight:600;margin-bottom:14px;}
+  .cta-band p{color:rgba(250,246,238,.7);max-width:480px;margin:0 auto 26px;font-size:15px;}
+  .cta-band .hero-ctas{justify-content:center;}
+
+  /* FOOTER */
+  footer{background:var(--paper);padding:56px 0 26px;border-top:1px solid var(--line);}
+  .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:36px;margin-bottom:40px;}
+  .foot-grid h5{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--brick);font-weight:700;margin-bottom:14px;}
+  .foot-grid ul{list-style:none;}
+  .foot-grid li{margin-bottom:9px;font-size:14px;}
+  .foot-grid li a{text-decoration:none;color:var(--charcoal);}
+  .foot-grid li a:hover{color:var(--brick);}
+  .foot-about p{font-size:13.5px;color:var(--muted);margin-bottom:14px;}
+  .social-row{display:flex;gap:10px;}
+  .social-row a{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;text-decoration:none;color:var(--ink);}
+  .newsletter{display:flex;gap:8px;margin-top:6px;}
+  .newsletter input{flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:4px;font-family:'Work Sans',sans-serif;font-size:13.5px;background:#fff;}
+  .foot-bottom{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);flex-wrap:wrap;gap:10px;}
+
+  @media(max-width:900px){
+    .hero-grid,.about-grid{grid-template-columns:1fr;}
+    .causes-grid,.vol-grid,.events-grid{grid-template-columns:1fr 1fr;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+    nav ul{display:none;}
+    .hero h1{font-size:36px;}
+    .menu-toggle{display:flex !important;}
+  }
+
+  /* reveal-on-scroll */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* mobile menu */
+  .menu-toggle{display:none;width:38px;height:38px;border:1px solid var(--line);border-radius:6px;background:#fff;align-items:center;justify-content:center;cursor:pointer;}
+  .mobile-nav{display:none;position:fixed;inset:0;z-index:200;background:var(--ivory);padding:24px 28px;}
+  .mobile-nav.open{display:block;}
+  .mobile-nav .close-x{width:38px;height:38px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;margin-bottom:30px;}
+  .mobile-nav ul{list-style:none;}
+  .mobile-nav li{margin-bottom:6px;}
+  .mobile-nav a{display:block;padding:14px 4px;font-family:'Fraunces',serif;font-size:22px;font-weight:500;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);}
+  .mobile-nav .mn-ctas{margin-top:28px;display:flex;gap:12px;}
+
+  /* modal */
+  .modal-overlay{display:none;position:fixed;inset:0;z-index:300;background:rgba(27,42,74,.55);align-items:center;justify-content:center;padding:20px;}
+  .modal-overlay.open{display:flex;}
+  .modal{background:var(--ivory);border-radius:14px;max-width:440px;width:100%;padding:32px;position:relative;max-height:88vh;overflow:auto;}
+  .modal-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px;}
+  .modal h3{font-size:24px;color:var(--ink);margin-bottom:6px;}
+  .modal .sub{font-size:13.5px;color:var(--muted);margin-bottom:22px;}
+  .amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
+  .amt-btn{padding:12px 0;text-align:center;border:1.5px solid var(--line);border-radius:8px;background:#fff;font-family:'Space Mono',monospace;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink);}
+  .amt-btn.active{border-color:var(--marigold);background:rgba(232,163,61,.12);color:var(--marigold-dark);}
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-2);margin-bottom:6px;}
+  .field input,.field select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:6px;font-family:'Work Sans',sans-serif;font-size:14px;background:#fff;}
+  .modal .btn-primary{width:100%;justify-content:center;padding:13px 0;margin-top:6px;}
+  .success-state{text-align:center;padding:12px 0;}
+  .success-state .check{width:56px;height:56px;border-radius:50%;background:rgba(63,107,74,.14);color:var(--forest);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:26px;}
+  .success-state h3{margin-bottom:8px;}
+  .success-state p{color:var(--muted);font-size:14px;}
+
+  /* toast */
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--ivory);padding:13px 22px;border-radius:8px;font-size:13.5px;z-index:400;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  /* lightbox */
+  .lightbox{display:none;position:fixed;inset:0;z-index:300;background:rgba(27,42,74,.85);align-items:center;justify-content:center;}
+  .lightbox.open{display:flex;}
+  .lightbox-inner{background:var(--ink);color:var(--ivory);border-radius:12px;padding:60px 80px;text-align:center;font-family:'Space Mono',monospace;position:relative;}
+  .lightbox-close{position:absolute;top:12px;right:14px;background:none;border:none;color:var(--ivory);font-size:20px;cursor:pointer;}
+
+  header.condensed .nav{padding:12px 32px;}
+  header{transition:box-shadow .2s;}
+  header.condensed{box-shadow:0 2px 12px rgba(27,42,74,.08);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo"><div class="logo-mark">IF</div>InAmigos Foundation</div>
+    <nav><ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#causes">Causes</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#volunteers">Volunteers</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+    <div class="navcta">
+      <button class="btn btn-ghost js-open-volunteer">Volunteer</button>
+      <button class="btn btn-primary js-open-donate">Donate now</button>
+      <button class="menu-toggle js-menu-open" aria-label="Open menu">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1B2A4A" stroke-width="1.8" stroke-linecap="round"><path d="M2 5h14M2 9h14M2 13h14"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <button class="close-x js-menu-close" aria-label="Close menu">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1B2A4A" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l12 12M14 2 2 14"/></svg>
+  </button>
+  <ul>
+    <li><a href="#" class="js-menu-close">Home</a></li>
+    <li><a href="#causes" class="js-menu-close">Causes</a></li>
+    <li><a href="#about" class="js-menu-close">About</a></li>
+    <li><a href="#volunteers" class="js-menu-close">Volunteers</a></li>
+    <li><a href="#events" class="js-menu-close">Events</a></li>
+    <li><a href="#contact" class="js-menu-close">Contact</a></li>
+  </ul>
+  <div class="mn-ctas">
+    <button class="btn btn-ghost js-menu-close js-open-volunteer">Volunteer</button>
+    <button class="btn btn-primary js-menu-close js-open-donate">Donate now</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="donateModal">
+  <div class="modal">
+    <button class="modal-close js-close-modal" aria-label="Close"><svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 1.5l10 10M11.5 1.5l-10 10"/></svg></button>
+    <div class="donate-form">
+      <h3>Donate to InAmigos Foundation</h3>
+      <p class="sub">80G certified — your donation is tax deductible.</p>
+      <div class="amounts">
+        <button class="amt-btn" data-amt="500">₹500</button>
+        <button class="amt-btn active" data-amt="1000">₹1,000</button>
+        <button class="amt-btn" data-amt="2500">₹2,500</button>
+      </div>
+      <div class="field">
+        <label for="customAmt">Or enter an amount (₹)</label>
+        <input type="number" id="customAmt" placeholder="1000" min="1">
+      </div>
+      <div class="field">
+        <label for="donorName">Full name</label>
+        <input type="text" id="donorName" placeholder="Your name">
+      </div>
+      <div class="field">
+        <label for="donorEmail">Email</label>
+        <input type="email" id="donorEmail" placeholder="you@email.com">
+      </div>
+      <button class="btn btn-primary js-submit-donate">Continue to payment →</button>
+    </div>
+    <div class="success-state" style="display:none;">
+      <div class="check"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l6 6L20 6"/></svg></div>
+      <h3>Thank you<span id="donorFirstName"></span></h3>
+      <p>Your gift of <b id="donatedAmt"></b> helps fund food, education and animal welfare projects across 28 states. A receipt has been sent to your email.</p>
+      <button class="btn btn-ghost js-close-modal" style="margin-top:18px;width:100%;justify-content:center;">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="volunteerModal">
+  <div class="modal">
+    <button class="modal-close js-close-modal" aria-label="Close"><svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 1.5l10 10M11.5 1.5l-10 10"/></svg></button>
+    <div class="volunteer-form">
+      <h3>Become a volunteer</h3>
+      <p class="sub">Join 200+ volunteers already active across 28 states.</p>
+      <div class="field">
+        <label for="volName">Full name</label>
+        <input type="text" id="volName" placeholder="Your name">
+      </div>
+      <div class="field">
+        <label for="volCity">City / state</label>
+        <input type="text" id="volCity" placeholder="e.g. Bilaspur, Chhattisgarh">
+      </div>
+      <div class="field">
+        <label for="volCause">Which project interests you?</label>
+        <select id="volCause">
+          <option>Project Seva — food & clothing</option>
+          <option>Project Bachpansala — education</option>
+          <option>Project Jeev — animal welfare</option>
+          <option>Project Udaan — women empowerment</option>
+          <option>Project Prakriti — environment</option>
+          <option>Project Vikas — skilling</option>
+        </select>
+      </div>
+      <button class="btn btn-primary js-submit-volunteer">Submit application →</button>
+    </div>
+    <div class="success-state" style="display:none;">
+      <div class="check"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l6 6L20 6"/></svg></div>
+      <h3>Application received</h3>
+      <p>Someone from the <b id="volCauseOut"></b> team will reach out within 3 working days.</p>
+      <button class="btn btn-ghost js-close-modal" style="margin-top:18px;width:100%;justify-content:center;">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-inner">
+    <button class="lightbox-close js-close-lightbox" aria-label="Close"><svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 1.5l10 10M11.5 1.5l-10 10"/></svg></button>
+    <span id="lightboxLabel"></span>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Bilaspur, Chhattisgarh — active in 28 states</span>
+      <h1>One clear reason to give,<br><em>and five ways to help.</em></h1>
+      <p>InAmigos Foundation runs six grassroots projects — food, education, animal welfare, women's empowerment, environment and skilling — reaching over 50,000 beneficiaries since 2020. Founded by Govind Shukla, registered under 80G and 12A.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-primary js-open-donate">Donate now →</button>
+        <a href="#causes" class="btn btn-ghost js-smooth">See our 6 projects</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="stamp-cluster">
+        <div>
+          <span class="sc-label">Our six projects</span>
+          <div class="sc-projects">
+            <div><span>Seva</span>Food & clothing</div>
+            <div><span>Bachpansala</span>Education</div>
+            <div><span>Jeev</span>Animal welfare</div>
+            <div><span>Udaan</span>Women empowerment</div>
+            <div><span>Prakriti</span>Environment</div>
+            <div><span>Vikas</span>Skilling</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="wrap">
+    <div class="trust-head">
+      <div>
+        <span class="eyebrow">Registered & recognised</span>
+      </div>
+      <p>InAmigos Foundation is a Section 8 non-profit holding 80G, 12A, CSR-1, NITI Aayog and ISO 9001:2015 certifications.</p>
+    </div>
+    <div class="seals">
+      <div class="seal"><b>80G</b><span>Tax exempt</span></div>
+      <div class="seal"><b>12A</b><span>Registered</span></div>
+      <div class="seal"><b>CSR-1</b><span>CSR partner</span></div>
+      <div class="seal"><b>NITI</b><span>Aayog</span></div>
+      <div class="seal"><b>ISO</b><span>9001:2015</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <span class="eyebrow">Get to know us</span>
+      <h2 style="font-size:30px;font-weight:600;color:var(--ink);margin:14px 0 18px;">Six years of organised compassion</h2>
+      <p>InAmigos Foundation was founded on 23 September 2020 by Govind Shukla. It's a Section 8 non-profit licensed by the Central Government, running six flagship projects across food distribution, education, animal welfare, women's empowerment, environmental sustainability and skill development.</p>
+      <p>Every rupee is directed toward these causes, backed by a growing network of volunteers and corporate partners across 28 states.</p>
+      <div class="founder"><b>Govind Shukla</b> — Founder & CEO, headquartered in Sipat, Bilaspur, Chhattisgarh.</div>
+    </div>
+    <div class="ledger">
+      <div class="ledger-title">Impact register</div>
+      <div class="ledger-row"><span class="lbl">Active volunteers</span><span class="val">200</span></div>
+      <div class="ledger-row"><span class="lbl">States reached</span><span class="val">28</span></div>
+      <div class="ledger-row"><span class="lbl">Flagship causes</span><span class="val">06</span></div>
+      <div class="ledger-row"><span class="lbl">Beneficiaries served</span><span class="val">50,000+</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="causes">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Our causes</span>
+        <h2 style="margin-top:10px;">Six projects, each with a clear job</h2>
+      </div>
+      <p>Icons and one-line summaries replace the original's bare project titles with no context.</p>
+    </div>
+    <div class="causes-grid">
+      <div class="cause-card reveal">
+        <div class="cause-icon" style="background:rgba(168,68,44,.1);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A8442C" stroke-width="1.8"><path d="M12 3v18M5 8h14M5 8a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4"/></svg>
+        </div>
+        <h3>Project Seva</h3>
+        <p>Providing food and clothing to underprivileged communities across our operating states.</p>
+        <button class="cause-link js-open-volunteer" data-cause="Project Seva — food & clothing" style="background:none;border:none;cursor:pointer;">Get involved →</button>
+      </div>
+      <div class="cause-card reveal">
+        <div class="cause-icon" style="background:rgba(232,163,61,.15);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B87A1F" stroke-width="1.8"><path d="M12 4 3 8l9 4 9-4-9-4Z"/><path d="M6 10v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>
+        </div>
+        <h3>Project Bachpansala</h3>
+        <p>Ensuring quality education and learning support for underprivileged children.</p>
+        <button class="cause-link js-open-volunteer" data-cause="Project Bachpansala — education" style="background:none;border:none;cursor:pointer;">Get involved →</button>
+      </div>
+      <div class="cause-card reveal">
+        <div class="cause-icon" style="background:rgba(63,107,74,.12);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3F6B4A" stroke-width="1.8"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10Z"/></svg>
+        </div>
+        <h3>Project Jeev</h3>
+        <p>Animal rescue, protection and feeding drives run by trained volunteer teams.</p>
+        <button class="cause-link js-open-volunteer" data-cause="Project Jeev — animal welfare" style="background:none;border:none;cursor:pointer;">Get involved →</button>
+      </div>
+      <div class="cause-card reveal">
+        <div class="cause-icon" style="background:rgba(27,42,74,.08);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B2A4A" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg>
+        </div>
+        <h3>Project Udaan</h3>
+        <p>Women's empowerment through skill development and financial independence.</p>
+        <button class="cause-link js-open-volunteer" data-cause="Project Udaan — women empowerment" style="background:none;border:none;cursor:pointer;">Get involved →</button>
+      </div>
+      <div class="cause-card reveal">
+        <div class="cause-icon" style="background:rgba(63,107,74,.12);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3F6B4A" stroke-width="1.8"><path d="M12 22V12M12 12c-4 0-7-3-7-7 4 0 7 3 7 7Zm0 0c4 0 7-3 7-7-4 0-7 3-7 7Z"/></svg>
+        </div>
+        <h3>Project Prakriti</h3>
+        <p>Tree plantation and environmental conservation across our project regions.</p>
+        <button class="cause-link js-open-volunteer" data-cause="Project Prakriti — environment" style="background:none;border:none;cursor:pointer;">Get involved →</button>
+      </div>
+      <div class="cause-card reveal">
+        <div class="cause-icon" style="background:rgba(232,163,61,.15);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B87A1F" stroke-width="1.8"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-6h6v6"/></svg>
+        </div>
+        <h3>Project Vikas</h3>
+        <p>Skill development programmes that improve employability for young adults.</p>
+        <button class="cause-link js-open-volunteer" data-cause="Project Vikas — skilling" style="background:none;border:none;cursor:pointer;">Get involved →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="volunteers">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Our volunteers</span>
+        <h2 style="margin-top:10px;">The people doing the work</h2>
+      </div>
+      <p>Contact links now sit behind icon buttons instead of raw exposed email addresses.</p>
+    </div>
+    <div class="vol-grid">
+      <div class="vol-card">
+        <div class="vol-avatar">FK</div>
+        <h4>Faiz Khan</h4>
+        <div class="role">Volunteer supervisor</div>
+        <div class="loc">Uttar Pradesh</div>
+      </div>
+      <div class="vol-card">
+        <div class="vol-avatar">MJ</div>
+        <h4>Manavi Jaiswal</h4>
+        <div class="role">Junior volunteer associate</div>
+        <div class="loc">LinkedIn profile linked</div>
+      </div>
+      <div class="vol-card">
+        <div class="vol-avatar">A</div>
+        <h4>Akash</h4>
+        <div class="role">Volunteer associate</div>
+        <div class="loc">India</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="events" id="events">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Upcoming & recent events</span>
+        <h2 style="margin-top:10px;">What we've been doing</h2>
+      </div>
+      <p>Cards now show category tags consistently and use placeholder frames sized for real event photography.</p>
+    </div>
+    <div class="events-grid">
+      <div class="event-card">
+        <div class="event-photo">photo placeholder — 16:10</div>
+        <div class="event-body">
+          <span class="event-tag">Community</span>
+          <div class="event-date">22 March 2025</div>
+          <h4>World Water Day 2025</h4>
+          <p>Highlighting water conservation and collective action for clean water access.</p>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-photo">photo placeholder — 16:10</div>
+        <div class="event-body">
+          <span class="event-tag">Community</span>
+          <div class="event-date">20 March 2025</div>
+          <h4>International Day of Happiness</h4>
+          <p>Spreading joy and well-being through community activities and discussions.</p>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-photo">photo placeholder — 16:10</div>
+        <div class="event-body">
+          <span class="event-tag">Education</span>
+          <div class="event-date">11 February 2025</div>
+          <h4>Women & Girls in Science</h4>
+          <p>Celebrating the International Day of Women and Girls in Science.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Gallery</span>
+        <h2 style="margin-top:10px;">Moments from the field</h2>
+      </div>
+    </div>
+    <div class="gallery-grid">
+      <div class="g-item tall js-open-lightbox" data-label="World Water Day 2025">photo 1</div>
+      <div class="g-item js-open-lightbox" data-label="Project Seva food drive">photo 2</div>
+      <div class="g-item js-open-lightbox" data-label="Project Bachpansala classroom">photo 3</div>
+      <div class="g-item tall js-open-lightbox" data-label="Project Prakriti plantation">photo 4</div>
+      <div class="g-item js-open-lightbox" data-label="Project Jeev rescue drive">photo 5</div>
+      <div class="g-item js-open-lightbox" data-label="Project Udaan skilling session">photo 6</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Ready to be part of the change?</h2>
+    <p>Every contribution — time or money — goes directly to food, education, animal welfare, women's empowerment, environment and skilling programmes.</p>
+    <div class="hero-ctas">
+      <button class="btn btn-primary js-open-donate">Donate now →</button>
+      <button class="btn btn-ghost js-open-volunteer" style="border-color:var(--ivory);color:var(--ivory);">Become a volunteer</button>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <div class="logo" style="margin-bottom:12px;"><div class="logo-mark">IF</div>InAmigos Foundation</div>
+        <p>Ward No. 5, Gram Post, Sipat Ujwal Nagar, Bilaspur, Chhattisgarh — 495555</p>
+        <div class="social-row">
+          <a href="https://www.facebook.com/inamigos.inamigos" target="_blank" rel="noopener" aria-label="Facebook"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.91h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94Z"/></svg></a>
+          <a href="https://www.instagram.com/inamigos/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="https://x.com/InamigosF" target="_blank" rel="noopener" aria-label="Twitter / X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.5 8.6L23 22h-6.9l-5.4-6.6L4.4 22H1.3l8-9.2L1 2h7l4.9 6.1L18.9 2Zm-1.2 18h1.9L7.4 4H5.4l12.3 16Z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h5>Useful links</h5>
+        <ul>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#volunteers">Volunteers</a></li>
+          <li><a href="#">Gallery</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Pages</h5>
+        <ul>
+          <li><a href="#about">About us</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#">Privacy policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Stay updated</h5>
+        <p style="font-size:13.5px;color:var(--muted);margin-bottom:10px;">Monthly updates on our projects, no spam.</p>
+        <div class="newsletter">
+          <input type="email" id="newsEmail" placeholder="you@email.com">
+          <button class="btn btn-primary js-submit-newsletter" style="padding:10px 16px;">Join</button>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 InAmigos Foundation. All rights reserved.</span>
+      <span>inamigosfoundation@gmail.com · +91 626 730 9902</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  function toast(msg){
+    var t=document.getElementById('toast');
+    t.textContent=msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer=setTimeout(function(){t.classList.remove('show');},3200);
+  }
+
+  var mobileNav=document.getElementById('mobileNav');
+  document.querySelectorAll('.js-menu-open').forEach(function(b){b.addEventListener('click',function(){mobileNav.classList.add('open');});});
+  document.querySelectorAll('.js-menu-close').forEach(function(b){b.addEventListener('click',function(){mobileNav.classList.remove('open');});});
+
+  var donateModal=document.getElementById('donateModal');
+  var volunteerModal=document.getElementById('volunteerModal');
+  function resetModal(modal){
+    modal.querySelector('.success-state').style.display='none';
+    var form=modal.querySelector('.donate-form,.volunteer-form');
+    if(form) form.style.display='block';
+  }
+  function openModal(modal){resetModal(modal);modal.classList.add('open');}
+  function closeModal(modal){modal.classList.remove('open');}
+
+  document.querySelectorAll('.js-open-donate').forEach(function(b){b.addEventListener('click',function(){openModal(donateModal);});});
+  document.querySelectorAll('.js-open-volunteer').forEach(function(b){
+    b.addEventListener('click',function(){
+      openModal(volunteerModal);
+      var cause=b.getAttribute('data-cause');
+      if(cause){document.getElementById('volCause').value=cause;}
+    });
+  });
+  document.querySelectorAll('.js-close-modal').forEach(function(b){
+    b.addEventListener('click',function(){closeModal(b.closest('.modal-overlay'));});
+  });
+  [donateModal,volunteerModal].forEach(function(overlay){
+    overlay.addEventListener('click',function(e){if(e.target===overlay) closeModal(overlay);});
+  });
+
+  var activeAmt=1000;
+  document.querySelectorAll('.amt-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.amt-btn').forEach(function(x){x.classList.remove('active');});
+      b.classList.add('active');
+      activeAmt=parseInt(b.getAttribute('data-amt'),10);
+      document.getElementById('customAmt').value='';
+    });
+  });
+  document.getElementById('customAmt').addEventListener('input',function(){
+    document.querySelectorAll('.amt-btn').forEach(function(x){x.classList.remove('active');});
+  });
+
+  document.querySelector('.js-submit-donate').addEventListener('click',function(){
+    var custom=document.getElementById('customAmt').value;
+    var amt=custom?parseInt(custom,10):activeAmt;
+    var name=document.getElementById('donorName').value.trim();
+    var email=document.getElementById('donorEmail').value.trim();
+    if(!amt||amt<1){toast('Enter a valid donation amount.');return;}
+    if(!name){toast('Enter your name.');return;}
+    if(!email||!email.includes('@')){toast('Enter a valid email.');return;}
+    donateModal.querySelector('.donate-form').style.display='none';
+    var s=donateModal.querySelector('.success-state');
+    document.getElementById('donorFirstName').textContent=', '+name.split(' ')[0];
+    document.getElementById('donatedAmt').textContent='₹'+amt.toLocaleString('en-IN');
+    s.style.display='block';
+  });
+
+  document.querySelector('.js-submit-volunteer').addEventListener('click',function(){
+    var name=document.getElementById('volName').value.trim();
+    var city=document.getElementById('volCity').value.trim();
+    var cause=document.getElementById('volCause').value;
+    if(!name){toast('Enter your name.');return;}
+    if(!city){toast('Enter your city or state.');return;}
+    volunteerModal.querySelector('.volunteer-form').style.display='none';
+    var s=volunteerModal.querySelector('.success-state');
+    document.getElementById('volCauseOut').textContent=cause.split(' — ')[0];
+    s.style.display='block';
+  });
+
+  document.querySelector('.js-submit-newsletter').addEventListener('click',function(){
+    var email=document.getElementById('newsEmail').value.trim();
+    if(!email||!email.includes('@')){toast('Enter a valid email.');return;}
+    document.getElementById('newsEmail').value='';
+    toast('Subscribed — welcome to InAmigos updates.');
+  });
+
+  var lightbox=document.getElementById('lightbox');
+  document.querySelectorAll('.js-open-lightbox').forEach(function(g){
+    g.addEventListener('click',function(){
+      document.getElementById('lightboxLabel').textContent=g.getAttribute('data-label')||'Gallery photo';
+      lightbox.classList.add('open');
+    });
+  });
+  document.querySelector('.js-close-lightbox').addEventListener('click',function(){lightbox.classList.remove('open');});
+  lightbox.addEventListener('click',function(e){if(e.target===lightbox) lightbox.classList.remove('open');});
+
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      closeModal(donateModal);closeModal(volunteerModal);
+      lightbox.classList.remove('open');
+      mobileNav.classList.remove('open');
+    }
+  });
+
+  var header=document.querySelector('header');
+  window.addEventListener('scroll',function(){
+    header.classList.toggle('condensed',window.scrollY>10);
+  });
+
+  var revealEls=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+      });
+    },{threshold:.15});
+    revealEls.forEach(function(el){io.observe(el);});
+  } else {
+    revealEls.forEach(function(el){el.classList.add('in');});
+  }
+})();
+</script>
+</body>
+</html>
